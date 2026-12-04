@@ -166,10 +166,10 @@ class Window(PropertyClass):
     async def maybe_text(self, *, check_type: bool = False) -> str:
         # TODO: see if all types with .text have Control prefix
         #  and if so check that they have it
-        offset = 736
+        offset = 744
 
         if await self.maybe_read_type_name() in ("ControlText", "ControlList"):
-            offset = 712
+            offset = 720
 
         base_address = await self.read_base_address() + offset
         string_len = await self.read_typed(base_address + 16, Primitive.int32)
@@ -193,10 +193,10 @@ class Window(PropertyClass):
         """
         Writing to this when there isn't actually a .text could crash
         """
-        offset = 736
+        offset = 744
 
         if await self.maybe_read_type_name() in ("ControlText", "ControlList"):
-            offset = 712
+            offset = 720
 
         address = await self.read_base_address() + offset
         string_len_addr = address + 16
