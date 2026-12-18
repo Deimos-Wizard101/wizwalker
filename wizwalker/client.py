@@ -731,7 +731,7 @@ class Client:
                     # landing and residual motion (worse with speedhack) drifts
                     # the character. A few ms keeps it close to Windows' same-frame
                     # restore. Windows self-restores in the hook, so cadence is moot.
-                    sleep_time=0.005 if sys.platform != "win32" else 0.5,
+                    sleep_time=0.005 if sys.platform != "win32" else 0.01,
                     value=False,
                     timeout=purge_on_after_unuser_fixer_timeout,
                 )
