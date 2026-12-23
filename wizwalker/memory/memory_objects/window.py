@@ -370,7 +370,7 @@ class Window(PropertyClass):
 
     async def is_control_grayed(self) -> bool:
         # Note this is from "class ControlButton", base class is window so it works. Likely should have its own class - Click
-        return await self.read_value_from_offset(808, Primitive.bool)
+        return await self.read_value_from_offset(816, Primitive.bool)
 
     async def maybe_chat_channel_is_active(self) -> bool:
         return await self.read_value_from_offset(1016, Primitive.bool)
